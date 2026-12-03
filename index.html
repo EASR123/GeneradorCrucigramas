@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor de Crucigramas</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Editor de Crucigramas</h1>
+    <p id="resumen" class="resumen">Agrega imágenes, ajusta la matriz y genera el crucigrama en un solo espacio.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor-panel">
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label>Filas <input id="cfgRows" type="number" min="8" max="40" value="13"></label>
+          <label>Columnas <input id="cfgCols" type="number" min="8" max="40" value="13"></label>
+          <button id="btnResize" class="sec" type="button">Aplicar tamaño</button>
+        </div>
+        <div class="toolbar-group">
+          <label class="zoom-label">Zoom
+            <input id="zoom" type="range" min="0.5" max="2" step="0.05" value="1">
+            <span id="zoomVal">100%</span>
+          </label>
+          <button id="btnResetZoom" class="sec" type="button">100%</button>
+        </div>
+      </div>
+
+      <div class="editor-body">
+
+        <aside class="editor-side">
+
+          <div class="side-block">
+            <h2>Banco de palabras</h2>
+            <textarea id="palabras" rows="8" spellcheck="false"
+              placeholder="PALABRA: pista&#10;otra: pista"></textarea>
+            <div class="fila">
+              <button id="btnEjemplo" class="sec" type="button">Cargar ejemplo</button>
+              <button id="btnGenerar" type="button">Generar crucigrama</button>
+            </div>
+
+            <div class="stats">
+              <div><span class="stat-label">Palabras válidas</span><span id="statPalabras" class="stat-num">0</span></div>
+              <div><span class="stat-label">Duplicadas</span><span id="statDuplicadas" class="stat-num">0</span></div>
+              <div><span class="stat-label">Descartadas</span><span id="statInvalidas" class="stat-num">0</span></div>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <h2>Imágenes</h2>
+            <div class="fila">
+              <input id="inputImagen" type="file" accept="image/*" multiple hidden>
+              <button id="btnAddImg" type="button">Añadir imágenes</button>
+              <button id="btnClearImg" class="sec" type="button">Eliminar todas</button>
+            </div>
+            <ul id="listaImagenes" class="lista-imagenes"></ul>
+            <p class="nota">Haz clic en una imagen del tablero y arrástrala para moverla. Usa los controles para redimensionarla o eliminarla.</p>
+          </div>
+
+          <div class="side-block">
+            <h2>Opciones avanzadas</h2>
+            <label>Intentos del algoritmo <input id="cfgAttempts" type="number" min="50" max="3000" value="600"></label>
+            <label>Compactación (0-10) <input id="cfgCompact" type="range" min="0" max="10" value="6"></label>
+            <label>Prioridad palabras (0-10) <input id="cfgPriority" type="range" min="0" max="10" value="8"></label>
+            <button id="btnRegenerar" class="sec" type="button">Regenerar</button>
+          </div>
+
+        </aside>
+
+        <div class="editor-main">
+          <div id="tableroWrap" class="tablero-wrap">
+            <div id="tablero" class="tablero" role="grid" aria-label="Crucigrama"></div>
+          </div>
+
+          <div id="progress" class="progress hidden">
+            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+            <span id="progressText">Generando…</span>
+          </div>
+
+          <div class="fila acciones">
+            <button id="btnSolucion" class="sec" type="button">Mostrar solución</button>
+            <button id="btnVerificar" class="sec" type="button">Verificar</button>
+            <button id="btnLimpiar" class="sec" type="button">Borrar respuestas</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pistas-export">
+
+        <div class="pistas">
+          <h2>Pistas</h2>
+          <div class="cols">
+            <div>
+              <h4>Horizontales →</h4>
+              <ol id="pistasH"></ol>
+            </div>
+            <div>
+              <h4>Verticales ↓</h4>
+              <ol id="pistasV"></ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="export-block">
+          <h2>Exportar</h2>
+          <p class="nota">La exportación genera una imagen limpia con el crucigrama, las imágenes y las pistas. No incluye botones ni controles.</p>
+          <div class="fila">
+            <button id="btnExportarPNG" type="button">Exportar PNG</button>
+            <button id="btnExportarPDF" class="sec" type="button">Exportar PDF</button>
+            <button id="btnImprimir" class="sec" type="button">Imprimir</button>
+          </div>
+          <hr>
+          <div class="fila">
+            <button id="btnGuardar" class="sec" type="button">Guardar proyecto (JSON)</button>
+            <button id="btnCargar" class="sec" type="button">Cargar proyecto</button>
+            <input id="fileCargar" type="file" accept="application/json" hidden>
+          </div>
+
+          <div id="resultadoResumen" class="resultado-resumen">
+            Genera un crucigrama para ver el resumen.
+          </div>
+          <h4>Palabras no colocadas</h4>
+          <ul id="noColocadas" class="lista-no-colocadas"></ul>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
