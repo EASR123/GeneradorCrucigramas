@@ -8,4 +8,5 @@ export const state = {
   images: [],
   selectedImageId: null,
   nextImageId: 1,
+  placementMode: null,
 };

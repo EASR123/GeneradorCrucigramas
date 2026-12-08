@@ -67,6 +67,47 @@ export function collectSlots(board, isBlock, rows, cols) {
   return slots;
 }
 
+/* Tramos abiertos (sin bloque) con al menos una celda vacía.
+   A diferencia de collectSlots, incluye tramos parcialmente llenos,
+   que son justamente los que hay que completar. */
+export function collectOpenRuns(board, isBlock) {
+  const runs = [];
+
+  for (let f = 0; f < board.rows; f++) {
+    let c = 0;
+    while (c < board.cols) {
+      if (isBlock(f, c)) { c++; continue; }
+      const ini = c;
+      let empties = 0;
+      while (c < board.cols && !isBlock(f, c)) {
+        if (!board.get(f, c)) empties++;
+        c++;
+      }
+      if (c - ini >= 2 && empties > 0) {
+        runs.push({ row: f, col: ini, len: c - ini, dir: 0, empties });
+      }
+    }
+  }
+
+  for (let c = 0; c < board.cols; c++) {
+    let f = 0;
+    while (f < board.rows) {
+      if (isBlock(f, c)) { f++; continue; }
+      const ini = f;
+      let empties = 0;
+      while (f < board.rows && !isBlock(f, c)) {
+        if (!board.get(f, c)) empties++;
+        f++;
+      }
+      if (f - ini >= 2 && empties > 0) {
+        runs.push({ row: ini, col: c, len: f - ini, dir: 1, empties });
+      }
+    }
+  }
+
+  return runs;
+}
+
 export function freeLettersInSlot(board, slot) {
   let free = 0;
   for (let i = 0; i < slot.len; i++) {

@@ -103,6 +103,74 @@ function buildCleanBoard() {
     boardEl.appendChild(imgEl);
   });
 
+  // Flechas de las imágenes a la casilla inicial de su palabra
+  const imagePlacements = placements.filter(p => p.imageId);
+  if (imagePlacements.length) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const pitch = 29;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', String(cols * pitch));
+    svg.setAttribute('height', String(rows * pitch));
+    svg.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;overflow:visible;';
+
+    const defs = document.createElementNS(NS, 'defs');
+    const marker = document.createElementNS(NS, 'marker');
+    marker.setAttribute('id', 'flecha-cabeza-export');
+    marker.setAttribute('markerWidth', '7');
+    marker.setAttribute('markerHeight', '7');
+    marker.setAttribute('refX', '5');
+    marker.setAttribute('refY', '3');
+    marker.setAttribute('orient', 'auto');
+    const head = document.createElementNS(NS, 'path');
+    head.setAttribute('d', 'M0,0 L6,3 L0,6 Z');
+    head.setAttribute('fill', '#c8102e');
+    marker.appendChild(head);
+    defs.appendChild(marker);
+    svg.appendChild(defs);
+
+    for (const p of imagePlacements) {
+      const img = state.images.find(i => i.id === p.imageId);
+      if (!img) continue;
+      const cx = (p.col + 0.5) * pitch;
+      const cy = (p.row + 0.5) * pitch;
+      const adjacent = p.dir === 0
+        ? (p.col === img.col + img.wCells && p.row >= img.row && p.row < img.row + img.hCells)
+        : (p.row === img.row + img.hCells && p.col >= img.col && p.col < img.col + img.wCells);
+
+      let x1, y1, x2, y2;
+      if (adjacent) {
+        if (p.dir === 0) {
+          x1 = (img.col + img.wCells) * pitch;
+          y1 = cy;
+          x2 = cx;
+          y2 = cy;
+        } else {
+          x1 = cx;
+          y1 = (img.row + img.hCells) * pitch;
+          x2 = cx;
+          y2 = cy;
+        }
+      } else {
+        x1 = (img.col + img.wCells / 2) * pitch;
+        y1 = (img.row + img.hCells / 2) * pitch;
+        x2 = cx;
+        y2 = cy;
+      }
+
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', String(x1));
+      line.setAttribute('y1', String(y1));
+      line.setAttribute('x2', String(x2));
+      line.setAttribute('y2', String(y2));
+      line.setAttribute('stroke', '#c8102e');
+      line.setAttribute('stroke-width', '2');
+      if (!adjacent) line.setAttribute('stroke-dasharray', '4 3');
+      line.setAttribute('marker-end', 'url(#flecha-cabeza-export)');
+      svg.appendChild(line);
+    }
+    boardEl.appendChild(svg);
+  }
+
   return boardEl;
 }
 

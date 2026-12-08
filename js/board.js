@@ -37,6 +37,7 @@ export class Placement {
     this.clue = clue;
     this.number = null;
     this.crossings = 1;
+    this.imageId = null;
   }
 
   cells() {
@@ -51,6 +52,7 @@ export class Placement {
     const p = new Placement(this.word, this.row, this.col, this.dir, this.clue);
     p.number = this.number;
     p.crossings = this.crossings;
+    p.imageId = this.imageId;
     return p;
   }
 }

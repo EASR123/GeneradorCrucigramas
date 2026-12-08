@@ -49,6 +49,11 @@
               <div><span class="stat-label">Duplicadas</span><span id="statDuplicadas" class="stat-num">0</span></div>
               <div><span class="stat-label">Descartadas</span><span id="statInvalidas" class="stat-num">0</span></div>
             </div>
+
+            <details class="perfil-banco" open>
+              <summary>¿Cuántas palabras necesito?</summary>
+              <div id="perfilBanco" class="perfil-contenido"></div>
+            </details>
           </div>
 
           <div class="side-block">
@@ -59,7 +64,7 @@
               <button id="btnClearImg" class="sec" type="button">Eliminar todas</button>
             </div>
             <ul id="listaImagenes" class="lista-imagenes"></ul>
-            <p class="nota">Haz clic en una imagen del tablero y arrástrala para moverla. Usa los controles para redimensionarla o eliminarla.</p>
+            <p class="nota">Cada imagen tiene una palabra única (se toma del nombre del archivo y puedes editarla). Al generar, esa palabra se coloca junto a la imagen y una flecha indica dónde empieza. Haz clic en una imagen del tablero y arrástrala para moverla.</p>
           </div>
 
           <div class="side-block">
@@ -67,6 +72,7 @@
             <label>Intentos del algoritmo <input id="cfgAttempts" type="number" min="50" max="3000" value="600"></label>
             <label>Compactación (0-10) <input id="cfgCompact" type="range" min="0" max="10" value="6"></label>
             <label>Prioridad palabras (0-10) <input id="cfgPriority" type="range" min="0" max="10" value="8"></label>
+            <label class="check"><input id="cfgDense" type="checkbox" checked> Relleno denso (más lleno)</label>
             <button id="btnRegenerar" class="sec" type="button">Regenerar</button>
           </div>
 
